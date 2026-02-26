@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:EventMaster.ViewModels"
+             xmlns:models="clr-namespace:EventMaster.Models"
+             x:DataType="viewmodels:InvitadosViewModel"
+             x:Class="EventMaster.Views.InvitadosPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F8FAFC">
+
+    <Grid>
+        <Border StrokeThickness="0" VerticalOptions="Start" HeightRequest="170" Margin="0,-1,0,0" BackgroundColor="{StaticResource Primary}">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="0,0,30,30" />
+            </Border.StrokeShape>
+
+            <Grid ColumnDefinitions="Auto, *" Padding="20,40,20,0" VerticalOptions="Start">
+                <Label Grid.Column="0" Text="←" TextColor="White" FontSize="28" FontAttributes="Bold" VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding VolverCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+                <Label Grid.Column="1" Text="Control de Acceso" TextColor="White" FontSize="20" FontAttributes="Bold" VerticalOptions="Center" Margin="15,0,0,0" />
+            </Grid>
+        </Border>
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="15" Margin="20,110,20,0" VerticalOptions="Start" HeightRequest="80">
+            <Border Grid.Column="0" BackgroundColor="White" StrokeThickness="0" Padding="15">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12" />
+                </Border.StrokeShape>
+                <Border.Shadow>
+                    <Shadow Brush="#94A3B8" Offset="0,4" Radius="10" Opacity="0.1" />
+                </Border.Shadow>
+                <VerticalStackLayout HorizontalOptions="Center">
+                    <Label Text="Total Lista" FontSize="12" TextColor="#64748B" HorizontalOptions="Center"/>
+                    <Label Text="{Binding TotalInvitados}" FontSize="24" FontAttributes="Bold" TextColor="#1E293B" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Column="1" BackgroundColor="{StaticResource Secondary}" StrokeThickness="0" Padding="15">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12" />
+                </Border.StrokeShape>
+                <Border.Shadow>
+                    <Shadow Brush="{StaticResource Secondary}" Offset="0,4" Radius="10" Opacity="0.2" />
+                </Border.Shadow>
+                <VerticalStackLayout HorizontalOptions="Center">
+                    <Label Text="Ya llegaron" FontSize="12" TextColor="#E0F2FE" HorizontalOptions="Center"/>
+                    <Label Text="{Binding TotalAsistentes}" FontSize="24" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <CollectionView ItemsSource="{Binding Invitados}" SelectionMode="None" Margin="0,210,0,0">
+
+            <CollectionView.Footer>
+                <ContentView HeightRequest="100" />
+            </CollectionView.Footer>
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Margin="0,100,0,0">
+                    <Label Text="Lista vacía" FontSize="18" FontAttributes="Bold" TextColor="#2C3E50" HorizontalOptions="Center"/>
+                    <Label Text="Toca el botón + para agregar invitados" FontSize="14" TextColor="#64748B" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Invitado">
+
+                    <SwipeView Margin="20,8,20,8">
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Eliminar" 
+                                           BackgroundColor="#EF4444" 
+                                           Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:InvitadosViewModel}}, Path=EliminarInvitadoCommand}" 
+                                           CommandParameter="{Binding .}"/>
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+
+                        <Border StrokeThickness="0" BackgroundColor="White" Padding="15">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+                            <Border.Shadow>
+                                <Shadow Brush="#94A3B8" Offset="0,2" Radius="5" Opacity="0.05" />
+                            </Border.Shadow>
+
+                            <Grid ColumnDefinitions="*, Auto">
+                                <VerticalStackLayout Grid.Column="0" VerticalOptions="Center" Spacing="2">
+                                    <Label Text="{Binding NombreCompleto}" FontSize="16" FontAttributes="Bold" TextColor="#1E293B" />
+                                    <Label Text="{Binding NotasAdicionales}" FontSize="12" TextColor="#64748B" />
+                                </VerticalStackLayout>
+
+                                <Border Grid.Column="1" WidthRequest="100" HeightRequest="35" StrokeThickness="0" VerticalOptions="Center">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:InvitadosViewModel}}, Path=HacerCheckInCommand}" CommandParameter="{Binding .}"/>
+                                    </Border.GestureRecognizers>
+
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="8" />
+                                    </Border.StrokeShape>
+
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border" Binding="{Binding Asistio}" Value="True">
+                                            <Setter Property="BackgroundColor" Value="#10B981" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Border" Binding="{Binding Asistio}" Value="False">
+                                            <Setter Property="BackgroundColor" Value="#F1F5F9" />
+                                        </DataTrigger>
+                                    </Border.Triggers>
+
+                                    <Label HorizontalOptions="Center" VerticalOptions="Center" FontSize="12" FontAttributes="Bold">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Asistio}" Value="True">
+                                                <Setter Property="Text" Value="✓ LLEGÓ" />
+                                                <Setter Property="TextColor" Value="White" />
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Asistio}" Value="False">
+                                                <Setter Property="Text" Value="PENDIENTE" />
+                                                <Setter Property="TextColor" Value="#64748B" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </SwipeView>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Border HorizontalOptions="End" VerticalOptions="End" Margin="24" WidthRequest="64" HeightRequest="64" StrokeThickness="0" BackgroundColor="{StaticResource Secondary}">
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding AgregarInvitadoRápidoCommand}" />
+            </Border.GestureRecognizers>
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="32" />
+            </Border.StrokeShape>
+            <Border.Shadow>
+                <Shadow Brush="{StaticResource Secondary}" Offset="0,8" Radius="15" Opacity="0.4" />
+            </Border.Shadow>
+            <Label Text="+" TextColor="White" FontSize="32" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" Margin="0,0,0,4"/>
+        </Border>
+
+        <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" HorizontalOptions="Center" VerticalOptions="Center" Color="#0EA5E9" />
+    </Grid>
+
+</ContentPage>

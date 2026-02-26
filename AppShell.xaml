@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="EventMaster.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:EventMaster.Views"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.BackgroundColor="{StaticResource Primary}"
+    Shell.TitleColor="White"
+    Shell.NavBarHasShadow="False"
+    Title="EventMaster">
+
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <ContentView>
+                <Label Text="{Binding Title}" Padding="15" />
+            </ContentView>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+    <TabBar>
+        <Tab Title="Mis Eventos" Icon="dotnet_bot.png">
+            <ShellContent ContentTemplate="{DataTemplate views:EventosPage}" />
+        </Tab>
+    </TabBar>
+
+</Shell>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:EventMaster.ViewModels"
+             x:DataType="viewmodels:NuevoEventoViewModel"
+             x:Class="EventMaster.Views.NuevoEventoPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F8FAFC">
+
+    <Grid RowDefinitions="Auto, *, Auto">
+
+        <Border Grid.Row="0" StrokeThickness="0" VerticalOptions="Start" HeightRequest="110" Margin="0,-1,0,0" BackgroundColor="{StaticResource Primary}">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="0,0,20,20" />
+            </Border.StrokeShape>
+            <Grid ColumnDefinitions="Auto, *" Padding="20,40,20,0" VerticalOptions="Center">
+                <Label Grid.Column="0" Text="←" TextColor="White" FontSize="28" FontAttributes="Bold" VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding CancelarCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+                <Label Grid.Column="1" Text="Crear Evento" TextColor="White" FontSize="20" FontAttributes="Bold" VerticalOptions="Center" Margin="15,0,0,0" />
+            </Grid>
+        </Border>
+
+        <ScrollView Grid.Row="1" Margin="20,20,20,0">
+            <VerticalStackLayout Spacing="20">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="INFORMACIÓN BÁSICA" FontSize="12" FontAttributes="Bold" TextColor="#64748B" Margin="5,0,0,0"/>
+                    <Border BackgroundColor="White" StrokeThickness="0" Padding="15,5">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12" />
+                        </Border.StrokeShape>
+                        <Border.Shadow>
+                            <Shadow Brush="#94A3B8" Offset="0,2" Radius="5" Opacity="0.1" />
+                        </Border.Shadow>
+                        <Entry Placeholder="Nombre del evento" Text="{Binding Nombre}" ClearButtonVisibility="WhileEditing" TextColor="#1E293B" />
+                    </Border>
+                    <Border BackgroundColor="White" StrokeThickness="0" Padding="15,5">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12" />
+                        </Border.StrokeShape>
+                        <Border.Shadow>
+                            <Shadow Brush="#94A3B8" Offset="0,2" Radius="5" Opacity="0.1" />
+                        </Border.Shadow>
+                        <Entry Placeholder="Lugar o Dirección" Text="{Binding Lugar}" ClearButtonVisibility="WhileEditing" TextColor="#1E293B" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="FECHA DEL EVENTO" FontSize="12" FontAttributes="Bold" TextColor="#64748B" Margin="5,0,0,0"/>
+                    <Border BackgroundColor="White" StrokeThickness="0" Padding="15,5">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12" />
+                        </Border.StrokeShape>
+                        <Border.Shadow>
+                            <Shadow Brush="#94A3B8" Offset="0,2" Radius="5" Opacity="0.1" />
+                        </Border.Shadow>
+                        <DatePicker Date="{Binding FechaEvento}" Format="dddd, dd MMMM yyyy" TextColor="#1E293B" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="PRESUPUESTO ESTIMADO" FontSize="12" FontAttributes="Bold" TextColor="#64748B" Margin="5,0,0,0"/>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                        <Border Grid.Column="0" BackgroundColor="White" StrokeThickness="0" Padding="15,5">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+                            <VerticalStackLayout>
+                                <Label Text="Total ($)" FontSize="11" TextColor="#94A3B8" />
+                                <Entry Placeholder="0.00" Keyboard="Numeric" Text="{Binding PresupuestoTotal}" TextColor="#1E293B" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Grid.Column="1" BackgroundColor="White" StrokeThickness="0" Padding="15,5">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+                            <VerticalStackLayout>
+                                <Label Text="Por Persona ($)" FontSize="11" TextColor="#94A3B8" />
+                                <Entry Placeholder="0.00" Keyboard="Numeric" Text="{Binding CostoEstimadoPorPersona}" TextColor="#1E293B" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Border Grid.Row="2" BackgroundColor="White" StrokeThickness="0" Padding="20">
+            <Border.Shadow>
+                <Shadow Brush="#000000" Offset="0,-4" Radius="10" Opacity="0.05" />
+            </Border.Shadow>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                <Button Grid.Column="0" Text="Cancelar" Command="{Binding CancelarCommand}" BackgroundColor="#F1F5F9" TextColor="#64748B" FontAttributes="Bold" CornerRadius="10" />
+                <Button Grid.Column="1" Text="Guardar" Command="{Binding GuardarEventoCommand}" BackgroundColor="#0EA5E9" TextColor="White" FontAttributes="Bold" CornerRadius="10" />
+            </Grid>
+        </Border>
+
+        <ActivityIndicator Grid.RowSpan="3" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" HorizontalOptions="Center" VerticalOptions="Center" Color="#0EA5E9" />
+    </Grid>
+</ContentPage>
